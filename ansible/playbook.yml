@@ -1,0 +1,27 @@
+---
+- name: Prepare Server for Deployment
+  hosts: webserver
+  become: yes
+
+  tasks:
+    - name: Update all system packages
+      yum:
+        name: '*'
+        state: latest
+
+    - name: Install Docker
+      yum:
+        name: docker
+        state: present
+
+    - name: Start and enable Docker service
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Add ec2-user to the docker group
+      user:
+        name: ec2-user
+        groups: docker
+        append: yes
