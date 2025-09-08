@@ -1,6 +1,15 @@
-# Ignore Terraform provider plugins
-.terraform/
-.terraform.lock.hcl
+# Ignore Node.js dependencies
+node_modules
 
 # Ignore Python virtual environment
 venv/
+
+# Ignore Git directory
+.git/
+
+# Ignore Terraform files
+.terraform/
+.terraform.lock.hcl
+
+# Ignore Dockerignore file itself
+.dockerignore

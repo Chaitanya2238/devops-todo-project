@@ -3,7 +3,7 @@
   hosts: webserver
   become: yes
   vars:
-    docker_image: your-dockerhub-username/todo-app:latest
+    docker_image: chaitanya2238/todo-app:latest
     container_name: todo-app-container
 
   tasks:
