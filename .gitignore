@@ -1,0 +1,6 @@
+# Ignore Terraform provider plugins
+.terraform/
+.terraform.lock.hcl
+
+# Ignore Python virtual environment
+venv/
