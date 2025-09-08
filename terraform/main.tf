@@ -42,7 +42,7 @@ resource "aws_security_group" "web_sg" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"] # WARNING: For a real project, restrict this to your IP.
+    cidr_blocks = ["YOUR_IP_ADDRESS/32"] # Replace YOUR_IP_ADDRESS with your actual IP
   }
 
   # Egress (outbound) rule to allow the server to access the internet.

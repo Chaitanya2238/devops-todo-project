@@ -1,0 +1,31 @@
+version: '3'
+
+services:
+  todo-app:
+    build:
+      context: .
+    ports:
+      - "5000:5000"
+    restart: always
+    container_name: todo-app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  jenkins:
+    image: jenkins/jenkins:lts-jdk17
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins-data:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: always
+    container_name: jenkins-lts
+
+volumes:
+  jenkins-data:
+    external: true

@@ -36,4 +36,4 @@ def delete(index):
 
 if __name__ == '__main__':
     # This makes the app run on port 5000 and accessible from your network.
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=False)
